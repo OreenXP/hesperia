@@ -1,0 +1,14 @@
+# Quickshell / Qt
+*.qmlc
+*.jsc
+.qmllint.ini
+qmldir.cache
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store

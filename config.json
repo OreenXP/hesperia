@@ -1,0 +1,21 @@
+{
+  "bar": {
+    "position": "top",
+    "height": 36,
+    "showWorkspaces": true,
+    "showActiveWindow": true,
+    "showMedia": true,
+    "showClock": true,
+    "showTray": true
+  },
+  "launcher": {
+    "width": 560,
+    "maxResults": 8
+  },
+  "osd": {
+    "timeout": 1500
+  },
+  "notifications": {
+    "timeout": 6000
+  }
+}
