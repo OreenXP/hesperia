@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 
@@ -12,68 +11,54 @@ PanelWindow {
     property var modelData
     screen: modelData
 
-    readonly property bool atTop: Config.bar.position !== "bottom"
     readonly property var monitor: Hyprland.monitorFor(root.screen)
 
     anchors {
-        top: root.atTop
-        bottom: !root.atTop
+        top: true
         left: true
         right: true
     }
 
-    margins {
-        left: 8
-        right: 8
-        top: 8
-        bottom: 8
-    }
-
     implicitHeight: Config.bar.height
-    exclusiveZone: Config.bar.height + 16
-    color: "transparent"
+    exclusiveZone: Config.bar.height
+    color: Theme.bg
 
     Rectangle {
-        anchors.fill: parent
-        radius: Theme.radius
-        color: Theme.bg
-        border.width: 1
-        border.color: Theme.border
+        anchors {
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+        }
+        height: 1
+        color: Theme.border
     }
 
-    RowLayout {
+    Item {
         anchors.fill: parent
         anchors.leftMargin: Theme.padding
         anchors.rightMargin: Theme.padding
-        spacing: Theme.spacing
 
         Workspaces {
             visible: Config.bar.showWorkspaces
             monitor: root.monitor
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
         }
 
-        Item { Layout.fillWidth: true }
-
-        ActiveWindow {
-            visible: Config.bar.showActiveWindow
+        Clock {
+            visible: Config.bar.showClock
+            anchors.centerIn: parent
         }
 
-        Item { Layout.fillWidth: true }
+        Row {
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 12
 
-        RowLayout {
-            spacing: Theme.spacing + 4
-
-            MediaIndicator {
-                visible: Config.bar.showMedia
-            }
-
-            Clock {
-                visible: Config.bar.showClock
-            }
-
-            Tray {
-                visible: Config.bar.showTray
-            }
+            WifiMenu {}
+            BluetoothMenu {}
+            BatteryIcon {}
+            UserIcon {}
         }
     }
 }

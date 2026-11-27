@@ -8,7 +8,8 @@ Singleton {
     id: root
 
     // Typography
-    readonly property string fontFamily: "monospace"
+    readonly property string fontFamily: "Google Sans Flex"
+    readonly property string iconFont: "JetBrainsMono Nerd Font"
     readonly property int fontSize: 12
     readonly property int fontSizeSmall: 10
     readonly property int fontSizeLarge: 16
@@ -19,18 +20,19 @@ Singleton {
     readonly property int spacing: 8
     readonly property int padding: 10
 
-    // Palette — "Hesperia": blue night with amber owl eyes
-    readonly property color bg: "#101218"
-    readonly property color bgAlt: "#1b1f2b"
-    readonly property color bgHover: "#252b3a"
-    readonly property color fg: "#e8e3d5"
-    readonly property color fgMuted: "#939aab"
-    readonly property color accent: "#e0a84e"
-    readonly property color accentAlt: "#7aa2f7"
-    readonly property color border: "#2a3142"
-    readonly property color danger: "#e06c75"
+    // Palette — "Hesperia": black glass and white ink
+    readonly property color bg: "#0a0a0a"
+    readonly property color bgAlt: "#141414"
+    readonly property color bgHover: "#202020"
+    readonly property color fg: "#f2f2f2"
+    readonly property color fgMuted: "#8c8c8c"
+    readonly property color accent: "#ffffff"
+    readonly property color accentAlt: "#c8c8c8"
+    readonly property color border: "#2e2e2e"
+    readonly property color danger: "#d6d6d6"
 
     // Motion
     readonly property int animFast: 120
     readonly property int animNormal: 220
+    readonly property int animMorph: 280
 }

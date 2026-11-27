@@ -11,8 +11,12 @@ estética propios.
 
 ## Qué incluye
 
-- **Barra** flotante por monitor con workspaces, ventana activa, media, reloj y
-  bandeja del sistema.
+- **Barra** pegada al borde superior, cuadrada y a todo el ancho, con
+  workspaces como puntos animados, reloj centrado e iconos de usuario, Wi-Fi,
+  Bluetooth y batería.
+- **Wi-Fi y Bluetooth** con menús al pasar el mouse: conectar, desconectar y
+  emparejar dispositivos.
+- **Batería** estilo macOS con el porcentaje dentro del icono.
 - **Launcher** de aplicaciones con búsqueda, navegación con teclado y Enter.
 - **OSD** de volumen (PipeWire) que aparece al cambiar el volumen.
 - **Notificaciones** de escritorio propias con auto-cierre.
@@ -26,7 +30,10 @@ estética propios.
 - `hyprland`.
 - Qt 6 (`qt6-declarative`).
 - PipeWire + WirePlumber para el OSD de audio.
-- Una fuente monoespaciada (por defecto `monospace`).
+- NetworkManager para el menú Wi-Fi y BlueZ para el de Bluetooth.
+- UPower para el icono de batería.
+- Una fuente monoespaciada (por defecto `monospace`) y una Nerd Font
+  (`JetBrainsMono Nerd Font`) para los iconos de estado.
 
 ## Ejecutar en desarrollo
 
@@ -84,13 +91,13 @@ Edita `config.json`:
 ```json
 {
   "bar": {
-    "position": "top",
     "height": 36,
     "showWorkspaces": true,
-    "showActiveWindow": true,
-    "showMedia": true,
-    "showClock": true,
-    "showTray": true
+    "showClock": true
+  },
+  "workspaces": {
+    "shown": 5,
+    "showUnoccupied": true
   },
   "launcher": {
     "width": 560,
@@ -118,11 +125,15 @@ hesperia/
 │   ├── Theme.qml                 # colores, tipografía, geometría
 │   └── Config.qml                # lectura de config.json
 ├── components/                   # widgets reutilizables
-│   ├── WorkspacePill.qml
+│   ├── WorkspaceDot.qml
 │   ├── Clock.qml
-│   ├── ActiveWindow.qml
-│   ├── SystemTray.qml
-│   ├── MediaIndicator.qml
+│   ├── UserIcon.qml
+│   ├── WifiMenu.qml
+│   ├── BluetoothMenu.qml
+│   ├── BatteryIcon.qml
+│   ├── Toggle.qml
+│   ├── HoverPopup.qml
+│   ├── SignalBars.qml
 │   ├── LauncherItem.qml
 │   └── NotificationCard.qml
 └── modules/

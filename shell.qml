@@ -4,6 +4,7 @@
 
 import Quickshell
 import Quickshell.Hyprland
+import QtQuick
 
 import "utils"
 import "modules/bar"
@@ -13,6 +14,11 @@ import "modules/notifications"
 
 ShellRoot {
     id: root
+
+    // Bundled Google Sans Flex (SIL OFL), the same family Caelestia uses.
+    FontLoader {
+        source: Quickshell.shellPath("assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf")
+    }
 
     // One bar per connected screen.
     Variants {

@@ -1,12 +1,12 @@
 {
   "bar": {
-    "position": "top",
     "height": 36,
     "showWorkspaces": true,
-    "showActiveWindow": true,
-    "showMedia": true,
-    "showClock": true,
-    "showTray": true
+    "showClock": true
+  },
+  "workspaces": {
+    "shown": 5,
+    "showUnoccupied": true
   },
   "launcher": {
     "width": 560,

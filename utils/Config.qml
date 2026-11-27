@@ -20,13 +20,14 @@ Singleton {
             id: adapter
 
             property JsonObject bar: JsonObject {
-                property string position: "top"
                 property int height: 36
                 property bool showWorkspaces: true
-                property bool showActiveWindow: true
-                property bool showMedia: true
                 property bool showClock: true
-                property bool showTray: true
+            }
+
+            property JsonObject workspaces: JsonObject {
+                property int shown: 5
+                property bool showUnoccupied: true
             }
 
             property JsonObject launcher: JsonObject {
@@ -45,6 +46,7 @@ Singleton {
     }
 
     readonly property var bar: adapter.bar
+    readonly property var workspaces: adapter.workspaces
     readonly property var launcher: adapter.launcher
     readonly property var osd: adapter.osd
     readonly property var notifications: adapter.notifications
