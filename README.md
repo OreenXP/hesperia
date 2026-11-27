@@ -157,4 +157,4 @@ hesperia/
 
 ## Licencia
 
-MIT. Ver `LICENSE`.
+GPL-3.0. Ver `LICENSE`.
